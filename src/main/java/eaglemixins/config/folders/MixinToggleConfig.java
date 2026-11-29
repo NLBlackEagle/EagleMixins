@@ -420,7 +420,11 @@ public class MixinToggleConfig {
     @MixinConfig.CompatHandling(modid = "openterraingenerator", desired = true, reason = "Requires mod to properly function")
     public boolean otgFixMissingBiomeCrash = true;
 
-    @Config.Comment("When new biomes are added to an existing OTG world, gives them a saved biome id on top of the ids already stored in biomeids.txt instead of reusing one. Prevents existing biomes (e.g. in other dimensions, or removed biomes) from turning into the new biome in already generated chunks.")
+    @Config.Comment({
+            "Keeps OTG biomes on the ids stored in biomeids.txt, so existing chunks don't change biome when biomes are added.",
+            "New OTG biomes get an id on top of the ids in biomeids.txt instead of reusing one (e.g. of a biome in another dimension).",
+            "If a mod update adds biomes that land on an id an OTG biome uses in this world, the new mod biome is moved to a free id instead of the OTG biome."
+    })
     @Config.Name("Stable Biome IDs (OTG)")
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(lateMixin = "mixins.eaglemixins.otg.stablebiomeids.json", defaultValue = true)

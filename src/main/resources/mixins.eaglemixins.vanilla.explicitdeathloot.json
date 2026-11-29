@@ -6,7 +6,8 @@
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
-    "vanilla.EntityLivingMixin_ExplicitDeathLoot"
+    "vanilla.EntityLivingMixin_ExplicitDeathLoot",
+    "vanilla.EntityLivingBaseMixin_DeathLootOnly"
   ],
   "injectors": {
     "defaultRequire": 1

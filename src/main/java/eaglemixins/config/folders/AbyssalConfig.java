@@ -16,7 +16,8 @@ public class AbyssalConfig {
     public float chanceEnchants = 0.3f;
 
     @Config.Comment({
-            "In Abyssal Rift, only mobs with a DeathLootTable NBT tag (set by spawners, structures or /summon) drop items on death.",
+            "In Abyssal Rift, only mobs with a DeathLootTable NBT tag (set by spawners, structures or /summon) drop items on death,",
+            "and only the items rolled from that table: no equipment and no drops added by other mods.",
             "Every other mob drops nothing. Players and mobs on \"Abyssal Rift Always Dropping Mobs\" are not affected."
     })
     @Config.Name("Abyssal Rift Only DeathLootTable Drops")
