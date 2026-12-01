@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "eaglemixins.mixin.itemphysic",
+  "refmap": "mixins.eaglemixins.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(CLIENT)",
+  "minVersion": "0.8",
+  "client": [
+    "ClientPhysicMixin_TeamColor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

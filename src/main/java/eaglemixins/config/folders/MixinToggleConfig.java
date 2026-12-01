@@ -628,6 +628,13 @@ public class MixinToggleConfig {
     @MixinConfig.MixinToggle(earlyMixin = "mixins.eaglemixins.vanilla.keyoutlinecolor.json", defaultValue = true)
     public boolean keyOutlineColor = true;
 
+    @Config.Comment("Fixes ItemPhysic calling getTeamColor with the wrong arguments, which spams the log with exceptions for every glowing dropped item and drops its outline color")
+    @Config.Name("Glowing Item Outline Fix (ItemPhysic)")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(lateMixin = "mixins.eaglemixins.itemphysic.teamcolor.json", defaultValue = true)
+    @MixinConfig.CompatHandling(modid = "itemphysic", desired = true, reason = "Requires mod to properly function", warnIngame = false)
+    public boolean itemPhysicTeamColorFix = true;
+
     @Config.Comment("Alpha wolves (Wolf Packs) use their own skin: eaglemixins:textures/entity/wolf/alpha_wolf.png and alpha_wolf_angry.png. Also keeps the tail of tamed wolves with more than 20 max health (tamed alphas) out of their body when hurt")
     @Config.Name("Alpha Wolf Skin (Vanilla)")
     @Config.RequiresMcRestart

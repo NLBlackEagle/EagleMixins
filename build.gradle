@@ -110,6 +110,8 @@ dependencies {
     compileOnly files('libs/Inspirations-1.12.2-0.2.9.jar')
     // Only BetterQuesting/Standard Expansion's own classes are used, no deobf needed
     compileOnly files('libs/BetterQuesting-3.5.329.jar', 'libs/StandardExpansion-3.4.173.jar')
+    // Mixin target only, its own classes and Method.invoke are referenced unmapped
+    compileOnly files('libs/ItemPhysic_Full_1.4.37_mc1.12.2.jar')
     // Local jar via the flatDir repo, deobfed so the mixin AP can resolve doRenderLayer
     compileOnly fg.deobf("blank:rustic:1.1.7")
 
