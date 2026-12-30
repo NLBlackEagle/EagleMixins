@@ -1,6 +1,6 @@
 package eaglemixins.config;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import meldexun.betterconfig.api.ConfigMigrationHelper;
 import meldexun.betterconfig.api.tree.*;
 import org.apache.maven.artifact.versioning.ArtifactVersion;
@@ -25,7 +25,7 @@ public class ConfigMigrator {
             ConfigMigrationHelper.renameCategory(nuclearcraftOptions, "radiating inventories", "Radiating Inventories");
             ConfigMigrationHelper.renameCategory(nuclearcraftOptions, "radiating loot tables", "Radiating Loot Tables");
         } catch (Exception e) {
-            EagleMixins.LOGGER.error("Config migration failed", e);
+            Tags.LOGGER.error("Config migration failed", e);
             throw new RuntimeException("Config migration failed", e);
         }
     }

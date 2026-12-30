@@ -1,6 +1,6 @@
 package eaglemixins.handlers;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.config.ForgeConfigHandler;
 import eaglemixins.config.folders.SafeSpawnConfig;
 import eaglemixins.handlers.util.SafeSpawnPlayer;
@@ -48,7 +48,7 @@ public class SafeSpawnHandler {
         if (spot == null) return;
         player.fallDistance = 0;
         ((EntityPlayerMP) player).connection.setPlayerLocation(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D, player.rotationYaw, player.rotationPitch);
-        EagleMixins.LOGGER.debug("Moved random spawn of {} from {} to {}", player.getName(), randomSpawn, spot);
+        Tags.LOGGER.debug("Moved random spawn of {} from {} to {}", player.getName(), randomSpawn, spot);
     }
 
     /**

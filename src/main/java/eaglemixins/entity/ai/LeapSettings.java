@@ -1,6 +1,6 @@
 package eaglemixins.entity.ai;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.util.RandomRange;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTPrimitive;
@@ -66,7 +66,7 @@ public class LeapSettings {
             if (pair.trim().isEmpty()) continue;
             String[] kv = pair.split("=", 2);
             if (kv.length != 2 || !set(kv[0].trim(), kv[1].trim()))
-                EagleMixins.LOGGER.warn("Leaping Mobs: invalid setting \"{}\" in \"{}\"", pair.trim(), context);
+                Tags.LOGGER.warn("Leaping Mobs: invalid setting \"{}\" in \"{}\"", pair.trim(), context);
         }
         return this;
     }
@@ -80,7 +80,7 @@ public class LeapSettings {
             else if (tag instanceof NBTTagString) value = ((NBTTagString) tag).getString();
             else value = null;
             if (value == null || !set(key, value))
-                EagleMixins.LOGGER.warn("Leaping Mobs: invalid NBT setting {}:{}", key, tag);
+                Tags.LOGGER.warn("Leaping Mobs: invalid NBT setting {}:{}", key, tag);
         }
         return this;
     }

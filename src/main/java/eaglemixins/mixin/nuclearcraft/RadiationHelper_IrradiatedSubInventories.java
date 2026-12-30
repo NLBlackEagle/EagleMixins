@@ -3,7 +3,7 @@ package eaglemixins.mixin.nuclearcraft;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.config.ForgeConfigHandler;
 import gigaherz.toolbelt.BeltFinder;
 import gigaherz.toolbelt.belt.ItemToolBelt;
@@ -43,7 +43,7 @@ import java.util.function.Function;
 
 @Mixin(RadiationHelper.class)
 public abstract class RadiationHelper_IrradiatedSubInventories {
-    @Shadow(remap = false) private static double transferRadsFromStackToPlayer(ItemStack stack, IEntityRads playerRads, EntityPlayer player, int updateRate) {EagleMixins.LOGGER.warn("EagleMixins shadowing RadiationHelper.transferRadsFromStackToPlayer failed!");return 0;}
+    @Shadow(remap = false) private static double transferRadsFromStackToPlayer(ItemStack stack, IEntityRads playerRads, EntityPlayer player, int updateRate) {Tags.LOGGER.warn("EagleMixins shadowing RadiationHelper.transferRadsFromStackToPlayer failed!");return 0;}
 
     @Unique private static Item eaglemixins$crateItem = null; //charm crates are only defined as blocks, not items
     @Unique private static Item eaglemixins$sealedCrateItem = null; //charm crates are only defined as blocks, not items

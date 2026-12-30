@@ -1,7 +1,7 @@
 package eaglemixins.mixin.betterstronghold;
 
 import com.unseen.bt.common.world.stronghold.MapGenBetterStronghold;
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.config.ForgeConfigHandler;
 import eaglemixins.config.folders.BetterStrongholdConfig;
 import net.minecraft.block.state.IBlockState;
@@ -76,11 +76,11 @@ public abstract class BetterStrongholdStartMixin extends StructureStart {
             if (candidate != null && candidate) {
                 for (StructureComponent component : this.components) component.offset(dx, 0, dz);
                 this.updateBoundingBox();
-                EagleMixins.LOGGER.debug("Better Stronghold: moved stronghold at chunk {}, {} by {}, {} blocks to solid ground", this.getChunkPosX(), this.getChunkPosZ(), dx, dz);
+                Tags.LOGGER.debug("Better Stronghold: moved stronghold at chunk {}, {} by {}, {} blocks to solid ground", this.getChunkPosX(), this.getChunkPosZ(), dx, dz);
                 return;
             }
         }
-        EagleMixins.LOGGER.debug("Better Stronghold: no solid spot found for stronghold at chunk {}, {}, keeping it in place", this.getChunkPosX(), this.getChunkPosZ());
+        Tags.LOGGER.debug("Better Stronghold: no solid spot found for stronghold at chunk {}, {}, keeping it in place", this.getChunkPosX(), this.getChunkPosZ());
     }
 
     /**
@@ -99,7 +99,7 @@ public abstract class BetterStrongholdStartMixin extends StructureStart {
                 // Throwaway chunk: terrain and carvers only, it is not added to the world, not populated and not saved
                 chunk = provider.chunkGenerator.generateChunk(chunkX, chunkZ);
             } catch (Exception e) {
-                EagleMixins.LOGGER.warn("Better Stronghold: could not check chunk {}, {} for solid ground", chunkX, chunkZ, e);
+                Tags.LOGGER.warn("Better Stronghold: could not check chunk {}, {} for solid ground", chunkX, chunkZ, e);
                 return null;
             }
             if (chunk == null) return null;

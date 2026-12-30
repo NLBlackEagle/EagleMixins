@@ -1,6 +1,6 @@
 package eaglemixins.config.folders;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.blocks.BlockLockSlave;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -113,7 +113,7 @@ public class LockedBlockConfig {
                     try {
                         color = Integer.parseInt(parts[2].trim().replace("#", ""), 16);
                     } catch (NumberFormatException ex) {
-                        EagleMixins.LOGGER.error("Invalid key color \"{}\" for lock \"{}\" in Locked Blocks config", parts[2].trim(), id);
+                        Tags.LOGGER.error("Invalid key color \"{}\" for lock \"{}\" in Locked Blocks config", parts[2].trim(), id);
                     }
                 }
                 List<String> keyLore = parts.length > 3 ? lore(parts[3]) : Collections.emptyList();
@@ -123,7 +123,7 @@ public class LockedBlockConfig {
                     try {
                         vanishDelay = Math.max(0, Float.parseFloat(parts[5].trim()));
                     } catch (NumberFormatException ex) {
-                        EagleMixins.LOGGER.error("Invalid vanish delay \"{}\" for lock \"{}\" in Locked Blocks config", parts[5].trim(), id);
+                        Tags.LOGGER.error("Invalid vanish delay \"{}\" for lock \"{}\" in Locked Blocks config", parts[5].trim(), id);
                     }
                 }
                 IBlockState replaceBlock = parts.length > 6 ? replacement(parts[6], id) : Blocks.AIR.getDefaultState();
@@ -152,14 +152,14 @@ public class LockedBlockConfig {
             try {
                 meta = Integer.parseInt(text.substring(at + 1).trim());
             } catch (NumberFormatException ex) {
-                EagleMixins.LOGGER.error("Invalid meta in replacement block \"{}\" for lock \"{}\" in Locked Blocks config", text, id);
+                Tags.LOGGER.error("Invalid meta in replacement block \"{}\" for lock \"{}\" in Locked Blocks config", text, id);
             }
             text = text.substring(0, at).trim();
         }
         ResourceLocation name = new ResourceLocation(text);
         Block block = ForgeRegistries.BLOCKS.containsKey(name) ? ForgeRegistries.BLOCKS.getValue(name) : null;
         if (block == null) {
-            EagleMixins.LOGGER.error("Unknown replacement block \"{}\" for lock \"{}\" in Locked Blocks config, using air", text, id);
+            Tags.LOGGER.error("Unknown replacement block \"{}\" for lock \"{}\" in Locked Blocks config, using air", text, id);
             return Blocks.AIR.getDefaultState();
         }
         return block.getStateFromMeta(meta);

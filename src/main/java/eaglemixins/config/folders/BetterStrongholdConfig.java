@@ -1,6 +1,6 @@
 package eaglemixins.config.folders;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import net.minecraft.entity.EntityList;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.WeightedRandom;
@@ -140,12 +140,12 @@ public class BetterStrongholdConfig {
                 try {
                     if (parts.length > 1) weight = Integer.parseInt(parts[1].trim());
                 } catch (NumberFormatException e) {
-                    EagleMixins.LOGGER.warn("Better Stronghold: invalid weight in spawner entity \"{}\"", line);
+                    Tags.LOGGER.warn("Better Stronghold: invalid weight in spawner entity \"{}\"", line);
                     continue;
                 }
                 if (weight <= 0) continue;
                 if (!EntityList.isRegistered(id)) {
-                    EagleMixins.LOGGER.warn("Better Stronghold: unknown spawner entity \"{}\", skipping", id);
+                    Tags.LOGGER.warn("Better Stronghold: unknown spawner entity \"{}\", skipping", id);
                     continue;
                 }
                 list.add(new SpawnerEntry(id, weight));

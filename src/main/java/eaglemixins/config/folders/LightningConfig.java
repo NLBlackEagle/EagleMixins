@@ -1,6 +1,6 @@
 package eaglemixins.config.folders;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.config.Config;
 
@@ -220,7 +220,7 @@ public class LightningConfig {
             try {
                 parsed.add(Integer.parseInt(color.trim().replace("#", ""), 16) & 0xFFFFFF);
             } catch (NumberFormatException e) {
-                EagleMixins.LOGGER.error("Invalid lightning color {}", color);
+                Tags.LOGGER.error("Invalid lightning color {}", color);
             }
         }
         if (parsed.isEmpty()) parsed.add(fallback);

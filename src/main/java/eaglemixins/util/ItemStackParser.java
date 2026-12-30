@@ -1,6 +1,6 @@
 package eaglemixins.util;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.JsonToNBT;
@@ -28,14 +28,14 @@ public final class ItemStackParser {
             try {
                 damage = Integer.parseInt(text.substring(at + 1).trim());
             } catch (NumberFormatException e) {
-                EagleMixins.LOGGER.error("Invalid damage value in \"{}\" ({})", text, context);
+                Tags.LOGGER.error("Invalid damage value in \"{}\" ({})", text, context);
             }
             text = text.substring(0, at).trim();
         }
 
         Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(text));
         if (item == null) {
-            EagleMixins.LOGGER.warn("Unknown item \"{}\" ({})", text, context);
+            Tags.LOGGER.warn("Unknown item \"{}\" ({})", text, context);
             return ItemStack.EMPTY;
         }
         ItemStack stack = new ItemStack(item, 1, damage);
@@ -43,7 +43,7 @@ public final class ItemStackParser {
             try {
                 stack.setTagCompound(JsonToNBT.getTagFromJson(nbt));
             } catch (NBTException e) {
-                EagleMixins.LOGGER.error("Invalid NBT for \"{}\" ({}): {}", text, context, e.getMessage());
+                Tags.LOGGER.error("Invalid NBT for \"{}\" ({}): {}", text, context, e.getMessage());
             }
         }
         return stack;

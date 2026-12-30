@@ -1,6 +1,7 @@
 package eaglemixins.teleport.entity;
 
 import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.teleport.TeleportData;
 import eaglemixins.teleport.TeleportDataHandler;
 import eaglemixins.teleport.TeleportNBTKeys;
@@ -25,7 +26,7 @@ public class EntitySpawnListener extends Entity {
 
     public static void init() {
         EntityRegistry.registerModEntity(
-                new ResourceLocation(EagleMixins.MODID, "spawn_listener"),
+                new ResourceLocation(Tags.MODID, "spawn_listener"),
                 EntitySpawnListener.class,
                 "SpawnListener",
                 128,

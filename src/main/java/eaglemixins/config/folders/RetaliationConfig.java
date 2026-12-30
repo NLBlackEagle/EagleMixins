@@ -1,6 +1,6 @@
 package eaglemixins.config.folders;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.util.ResourceLocation;
@@ -163,7 +163,7 @@ public class RetaliationConfig {
             for (int i = 1; i < parts.length; i++) {
                 String[] kv = parts[i].split("=", 2);
                 if (kv.length != 2) {
-                    EagleMixins.LOGGER.warn("Retaliation: ignoring \"{}\" in \"{}\", expected key=value", parts[i].trim(), line);
+                    Tags.LOGGER.warn("Retaliation: ignoring \"{}\" in \"{}\", expected key=value", parts[i].trim(), line);
                     continue;
                 }
                 String key = kv[0].trim();
@@ -171,16 +171,16 @@ public class RetaliationConfig {
                     double value = Double.parseDouble(kv[1].trim());
                     if (key.equals("damage")) damage = value;
                     else if (key.equals("speed")) speed = value;
-                    else EagleMixins.LOGGER.warn("Retaliation: unknown setting \"{}\" in \"{}\"", key, line);
+                    else Tags.LOGGER.warn("Retaliation: unknown setting \"{}\" in \"{}\"", key, line);
                 } catch (NumberFormatException e) {
-                    EagleMixins.LOGGER.warn("Retaliation: \"{}\" is not a number in \"{}\"", kv[1].trim(), line);
+                    Tags.LOGGER.warn("Retaliation: \"{}\" is not a number in \"{}\"", kv[1].trim(), line);
                 }
             }
 
             Settings settings = new Settings(damage, speed);
             if (target.startsWith("@")) {
                 String modid = target.substring(1).trim();
-                if (modid.isEmpty()) EagleMixins.LOGGER.warn("Retaliation: missing modid in \"{}\"", line);
+                if (modid.isEmpty()) Tags.LOGGER.warn("Retaliation: missing modid in \"{}\"", line);
                 else newByMod.put(modid, settings);
             } else {
                 newByEntity.put(new ResourceLocation(target), settings);

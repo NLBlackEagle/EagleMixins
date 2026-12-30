@@ -3,7 +3,7 @@ package eaglemixins.mixin.nuclearcraft.subchunkradiation;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.capability.ChunkRadiationSource;
 import nc.capability.radiation.source.IRadiationSource;
 import nc.config.NCConfig;
@@ -30,7 +30,7 @@ public abstract class RadiationHelperMixin {
         if (instance instanceof ChunkRadiationSource)
             return ((ChunkRadiationSource) instance).getSubchunkRadiationLevel(MathHelper.clamp(player.getPosition().getY() >> 4, 0, 15));
 
-        EagleMixins.LOGGER.error("EagleMixins RadiationHelper.transferRadsToPlayer called for non ChunkRadiationSource. Notify nischhelm!");
+        Tags.LOGGER.error("EagleMixins RadiationHelper.transferRadsToPlayer called for non ChunkRadiationSource. Notify nischhelm!");
         return original.call(instance);
     }
 

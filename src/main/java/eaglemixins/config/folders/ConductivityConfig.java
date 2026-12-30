@@ -1,6 +1,6 @@
 package eaglemixins.config.folders;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.config.Config;
@@ -399,7 +399,7 @@ public class ConductivityConfig {
                             conductivityMap.put(item, newEntry);
                         }
                     } catch (Exception exception) {
-                        EagleMixins.LOGGER.error("Failed parsing item conductivity ({})", entry);
+                        Tags.LOGGER.error("Failed parsing item conductivity ({})", entry);
                     }
                 }
             }

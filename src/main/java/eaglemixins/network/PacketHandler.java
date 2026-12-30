@@ -1,6 +1,6 @@
 package eaglemixins.network;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
@@ -9,7 +9,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
 public final class PacketHandler {
-    private static final SimpleNetworkWrapper NETWORK = NetworkRegistry.INSTANCE.newSimpleChannel(EagleMixins.MODID);
+    private static final SimpleNetworkWrapper NETWORK = NetworkRegistry.INSTANCE.newSimpleChannel(Tags.MODID);
 
     public static void init(){
         // start at 1 so unregistered messages (ID 0) throw a more obvious exception when received

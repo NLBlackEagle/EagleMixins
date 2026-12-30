@@ -1,7 +1,7 @@
 package eaglemixins.config.folders;
 
 import com.google.common.collect.ArrayListMultimap;
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.config.ForgeConfigHandler;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.EntityEquipmentSlot;
@@ -164,7 +164,7 @@ public class MobEquipmentConfig {
             String[] split = s.split(",");
             Item item = Item.getByNameOrId(split[0].trim());
             if(item == null){
-                EagleMixins.LOGGER.warn("Unable to find Mob Equipment item {}, skipping.", split[0].trim());
+                Tags.LOGGER.warn("Unable to find Mob Equipment item {}, skipping.", split[0].trim());
                 continue;
             }
             int weight = split.length > 1 ? Integer.parseInt(split[1].trim()) : 1;

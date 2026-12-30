@@ -1,6 +1,6 @@
 package eaglemixins.handlers;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.config.ForgeConfigHandler;
 import eaglemixins.entity.ai.EntityAIWolfPack;
 import net.minecraft.entity.Entity;
@@ -38,7 +38,7 @@ public final class WolfPackDebug {
     /** Logs "[WolfPack] <wolf> <message>", message uses {} placeholders like log4j */
     public static void log(EntityWolf wolf, String message, Object... args) {
         if (!on() || wolf.world.isRemote) return;
-        EagleMixins.LOGGER.info("[WolfPack] " + describe(wolf) + " " + message, args);
+        Tags.LOGGER.info("[WolfPack] " + describe(wolf) + " " + message, args);
     }
 
     public static String describe(@Nullable Entity entity) {

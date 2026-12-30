@@ -2,7 +2,7 @@ package eaglemixins.mixin.nuclearcraft.subchunkradiation;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.capability.ChunkRadiationSource;
 import nc.capability.radiation.source.IRadiationSource;
 import nc.tile.radiation.TileRadiationScrubber;
@@ -22,13 +22,13 @@ public abstract class TileRadiationScrubberMixin extends TileEntity {
     )
     private double eaglemixins_useSubchunkRadiation(IRadiationSource source, Operation<Double> original){
         if(!(source instanceof ChunkRadiationSource)){
-            EagleMixins.LOGGER.error("EagleMixins subchunk radiation capability not a ChunkRadiationSoruce in TileRadiationScrubber! Notify nischhelm!");
+            Tags.LOGGER.error("EagleMixins subchunk radiation capability not a ChunkRadiationSoruce in TileRadiationScrubber! Notify nischhelm!");
             return original.call(source);
         }
 
         ChunkRadiationSource chunkSource = (ChunkRadiationSource) source;
         if(!chunkSource.subchunkIsReset()){
-            EagleMixins.LOGGER.error("EagleMixins subchunk radiation subchunk not reset in TileRadiationScrubber! Notify nischhelm!");
+            Tags.LOGGER.error("EagleMixins subchunk radiation subchunk not reset in TileRadiationScrubber! Notify nischhelm!");
             return original.call(source);
         }
 

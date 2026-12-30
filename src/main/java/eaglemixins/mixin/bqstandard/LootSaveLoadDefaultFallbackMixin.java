@@ -5,7 +5,7 @@ import betterquesting.api.utils.NBTConverter;
 import bq_standard.handlers.LootSaveLoad;
 import bq_standard.rewards.loot.LootRegistry;
 import com.google.gson.JsonObject;
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -33,7 +33,7 @@ public abstract class LootSaveLoadDefaultFallbackMixin {
         JsonObject json = JsonHelper.ReadFromFile(defaultLoot);
         LootRegistry.INSTANCE.readFromNBT(NBTConverter.JSONtoNBT_Object(json, new NBTTagCompound(), true), false);
         if (LootRegistry.INSTANCE.size() > 0) {
-            EagleMixins.LOGGER.warn("World loot database (QuestLoot.json) had no loot groups, loaded {} groups from DefaultLoot.json instead", LootRegistry.INSTANCE.size());
+            Tags.LOGGER.warn("World loot database (QuestLoot.json) had no loot groups, loaded {} groups from DefaultLoot.json instead", LootRegistry.INSTANCE.size());
         }
     }
 }

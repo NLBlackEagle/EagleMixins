@@ -1,6 +1,6 @@
 package eaglemixins.entity;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.config.ForgeConfigHandler;
 import eaglemixins.config.folders.PlayerBossConfig;
 import eaglemixins.entity.ai.BossTargetAI;
@@ -269,7 +269,7 @@ public class EntityPlayerBoss extends EntityMob implements IRangedAttackMob {
     private void applyConfig() {
         entry = ForgeConfigHandler.playerbosses.bosses.get(bossId);
         if (entry == null) {
-            EagleMixins.LOGGER.warn("Player boss at {} has unknown BossId \"{}\", see the Player Bosses config", getPosition(), bossId);
+            Tags.LOGGER.warn("Player boss at {} has unknown BossId \"{}\", see the Player Bosses config", getPosition(), bossId);
             applyAI(PlayerBossConfig.BossAI.PLAYER_BOSS);
             return;
         }
@@ -703,7 +703,7 @@ public class EntityPlayerBoss extends EntityMob implements IRangedAttackMob {
                     merged.merge(compound);
                     compound = merged;
                 } catch (NBTException e) {
-                    EagleMixins.LOGGER.error("Invalid Extra NBT for player boss \"{}\": {}", compound.getString("BossId"), e.getMessage());
+                    Tags.LOGGER.error("Invalid Extra NBT for player boss \"{}\": {}", compound.getString("BossId"), e.getMessage());
                 }
             }
         }

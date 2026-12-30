@@ -1,6 +1,6 @@
 package eaglemixins.capability;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import nc.capability.radiation.source.IRadiationSource;
 import nc.capability.radiation.source.RadiationSource;
 import net.minecraft.nbt.NBTTagByteArray;
@@ -92,7 +92,7 @@ public class ChunkRadiationSource extends RadiationSource {
     public double getRadiationLevel() {
         if(this.currentSubchunk != NOT_SET)
             return this.getSubchunkRadiationLevel(currentSubchunk);
-        if(!isDuringReadWrite) EagleMixins.LOGGER.error("EagleMixins getting radiation level from chunk radiation source without setting subchunk index! Notfiy nischhelm!");
+        if(!isDuringReadWrite) Tags.LOGGER.error("EagleMixins getting radiation level from chunk radiation source without setting subchunk index! Notfiy nischhelm!");
         return (float) super.getRadiationLevel();
     }
 
@@ -100,7 +100,7 @@ public class ChunkRadiationSource extends RadiationSource {
     public double getRadiationBuffer() {
         if(this.currentSubchunk != NOT_SET)
             return this.getSubchunkRadiationBuffer(currentSubchunk);
-        if(!isDuringReadWrite) EagleMixins.LOGGER.error("EagleMixins getting radiation buffer from chunk radiation source without setting subchunk index! Notfiy nischhelm!");
+        if(!isDuringReadWrite) Tags.LOGGER.error("EagleMixins getting radiation buffer from chunk radiation source without setting subchunk index! Notfiy nischhelm!");
         return super.getRadiationBuffer();
     }
 
@@ -108,7 +108,7 @@ public class ChunkRadiationSource extends RadiationSource {
     public double getScrubbingFraction() {
         if(this.currentSubchunk != NOT_SET)
             return this.getSubchunkScrubbingFraction(currentSubchunk);
-        if(!isDuringReadWrite) EagleMixins.LOGGER.error("EagleMixins getting scrubbing fraction from chunk radiation source without setting subchunk index! Notfiy nischhelm!");
+        if(!isDuringReadWrite) Tags.LOGGER.error("EagleMixins getting scrubbing fraction from chunk radiation source without setting subchunk index! Notfiy nischhelm!");
         return super.getScrubbingFraction();
     }
 
@@ -116,7 +116,7 @@ public class ChunkRadiationSource extends RadiationSource {
     public double getEffectiveScrubberCount() {
         if(this.currentSubchunk != NOT_SET)
             return this.getSubchunkEffectiveScrubberCount(currentSubchunk);
-        if(!isDuringReadWrite) EagleMixins.LOGGER.error("EagleMixins getting scrubber coount from chunk radiation source without setting subchunk index! Notfiy nischhelm!");
+        if(!isDuringReadWrite) Tags.LOGGER.error("EagleMixins getting scrubber coount from chunk radiation source without setting subchunk index! Notfiy nischhelm!");
         return super.getEffectiveScrubberCount();
     }
 
@@ -128,7 +128,7 @@ public class ChunkRadiationSource extends RadiationSource {
                 return;
             }
             Arrays.fill(this.subchunkRadiationLevel, (float) Math.max(newRads, 0));
-            EagleMixins.LOGGER.warn("EagleMixins: Writing radiation to the whole chunk! This shouldn't happen as all methods should write to subchunk instead");
+            Tags.LOGGER.warn("EagleMixins: Writing radiation to the whole chunk! This shouldn't happen as all methods should write to subchunk instead");
         }
         super.setRadiationLevel(newRads);
     }
@@ -141,7 +141,7 @@ public class ChunkRadiationSource extends RadiationSource {
                 return;
             }
             Arrays.fill(this.subchunkRadiationBuffer, (float) Math.max(newBuffer, 0));
-            EagleMixins.LOGGER.warn("EagleMixins: Writing radiation buffer to the whole chunk! This shouldn't happen as all methods should write to subchunk instead");
+            Tags.LOGGER.warn("EagleMixins: Writing radiation buffer to the whole chunk! This shouldn't happen as all methods should write to subchunk instead");
         }
         super.setRadiationLevel(newBuffer);
     }
@@ -154,7 +154,7 @@ public class ChunkRadiationSource extends RadiationSource {
                 return;
             }
             Arrays.fill(this.subchunkScrubbingFraction, (float) MathHelper.clamp(newFraction, 0, 1));
-            EagleMixins.LOGGER.warn("EagleMixins: Writing scrubbing fraction to the whole chunk! This shouldn't happen as all methods should write to subchunk instead");
+            Tags.LOGGER.warn("EagleMixins: Writing scrubbing fraction to the whole chunk! This shouldn't happen as all methods should write to subchunk instead");
         }
         super.setScrubbingFraction(newFraction);
     }
@@ -167,7 +167,7 @@ public class ChunkRadiationSource extends RadiationSource {
                 return;
             }
             Arrays.fill(this.subchunkEffectiveScrubberCount, (float) Math.max(0, newScrubberCount));
-            EagleMixins.LOGGER.warn("EagleMixins: Writing scrubber count to the whole chunk! This shouldn't happen as all methods should write to subchunk instead");
+            Tags.LOGGER.warn("EagleMixins: Writing scrubber count to the whole chunk! This shouldn't happen as all methods should write to subchunk instead");
         }
         super.setEffectiveScrubberCount(newScrubberCount);
     }

@@ -1,10 +1,10 @@
 package eaglemixins.config.folders;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.common.config.Config;
 
-@MixinConfig(name = EagleMixins.MODID)
+@MixinConfig(name = Tags.MODID)
 @SuppressWarnings("unused")
 public class MixinToggleConfig {
 

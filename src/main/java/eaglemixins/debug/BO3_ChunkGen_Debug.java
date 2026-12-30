@@ -2,7 +2,7 @@ package eaglemixins.debug;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 
@@ -18,10 +18,10 @@ public class BO3_ChunkGen_Debug {
     public static void onWorldClose(PlayerEvent.PlayerLoggedOutEvent event){
         if(event.player.world.isRemote) return;
         if(event.player.world.provider.getDimension() != 0) return;
-        EagleMixins.LOGGER.info("Writing BO3 Generation Durations!");
+        Tags.LOGGER.info("Writing BO3 Generation Durations!");
 
-        ticksPerStructSuccess.asMap().forEach((name, coll) -> EagleMixins.LOGGER.info("Success {} {} {} {}", name, coll.stream().mapToInt(Integer::intValue).average().orElse(0), getMedian(coll), coll.size()));
-        ticksPerStructFail.asMap().forEach((name, coll) -> EagleMixins.LOGGER.info("Fail {} {} {} {}", name, coll.stream().mapToInt(Integer::intValue).average().orElse(0), getMedian(coll), coll.size()));
+        ticksPerStructSuccess.asMap().forEach((name, coll) -> Tags.LOGGER.info("Success {} {} {} {}", name, coll.stream().mapToInt(Integer::intValue).average().orElse(0), getMedian(coll), coll.size()));
+        ticksPerStructFail.asMap().forEach((name, coll) -> Tags.LOGGER.info("Fail {} {} {} {}", name, coll.stream().mapToInt(Integer::intValue).average().orElse(0), getMedian(coll), coll.size()));
     }
 
     private static double getMedian(Collection<Integer> collection) {

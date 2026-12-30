@@ -26,13 +26,11 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.relauncher.Side;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 @Mod(
-        modid = EagleMixins.MODID,
-        version = EagleMixins.VERSION,
-        name = EagleMixins.NAME,
+        modid = Tags.MODID,
+        version = Tags.VERSION,
+        name = Tags.NAME,
         dependencies =
                 "required-after:fermiumbooter@[1.6.0,);" +
                 "required-after:betterconfig@[1.3.0,);" +
@@ -40,14 +38,9 @@ import org.apache.logging.log4j.Logger;
 )
 public class EagleMixins {
 
-    public static final String MODID = "eaglemixins";
-    public static final String VERSION = "1.3.1";
-    public static final String NAME = "EagleMixins";
-    public static final Logger LOGGER = LogManager.getLogger(NAME);
     public static final boolean debugEnabled = false;
-    public static final String CFG_VERSION = "1.0";
 
-    @Mod.Instance(value = MODID)
+    @Mod.Instance(value = Tags.MODID)
     public static EagleMixins INSTANCE;
 
 	@Mod.EventHandler

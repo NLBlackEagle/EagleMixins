@@ -1,6 +1,6 @@
 package eaglemixins.config.folders;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import meldexun.betterconfig.api.Order;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -365,11 +365,11 @@ public class SRParasiteConfig {
                 if (split.length > 1)
                     metadata = Integer.parseInt(split[1].trim());
             } catch (Exception exception) {
-                EagleMixins.LOGGER.error("Failed parsing parasite replacement drop ({})", replacementDropItem);
+                Tags.LOGGER.error("Failed parsing parasite replacement drop ({})", replacementDropItem);
             }
             // Unknown ids come back as air from Forge's item registry, or null if parsing failed.
             if (item == null || item == Items.AIR) {
-                EagleMixins.LOGGER.error("Parasite replacement drop not found ({}), using air (nothing drops)", replacementDropItem);
+                Tags.LOGGER.error("Parasite replacement drop not found ({}), using air (nothing drops)", replacementDropItem);
                 item = Items.AIR;
                 metadata = 0;
             }
@@ -416,10 +416,10 @@ public class SRParasiteConfig {
                 tearSwapOriginal = Item.getByNameOrId(split[0].trim());
                 tearSwapOriginalMeta = split.length > 1 ? Integer.parseInt(split[1].trim()) : -1;
             } catch (Exception exception) {
-                EagleMixins.LOGGER.error("Failed parsing tear swap original ({})", tearSwapOriginalItem);
+                Tags.LOGGER.error("Failed parsing tear swap original ({})", tearSwapOriginalItem);
             }
             if (tearSwapOriginal == null || tearSwapOriginal == Items.AIR) {
-                EagleMixins.LOGGER.error("Tear swap original not found ({}), tear swap disabled", tearSwapOriginalItem);
+                Tags.LOGGER.error("Tear swap original not found ({}), tear swap disabled", tearSwapOriginalItem);
                 tearSwapOriginal = Items.AIR;
             }
         }
@@ -438,10 +438,10 @@ public class SRParasiteConfig {
                 if (split.length > 1)
                     metadata = Integer.parseInt(split[1].trim());
             } catch (Exception exception) {
-                EagleMixins.LOGGER.error("Failed parsing tear swap replacement ({})", tearSwapReplacementItem);
+                Tags.LOGGER.error("Failed parsing tear swap replacement ({})", tearSwapReplacementItem);
             }
             if (item == null || item == Items.AIR) {
-                EagleMixins.LOGGER.error("Tear swap replacement not found ({}), original drop is kept", tearSwapReplacementItem);
+                Tags.LOGGER.error("Tear swap replacement not found ({}), original drop is kept", tearSwapReplacementItem);
                 item = Items.AIR;
                 metadata = 0;
             }

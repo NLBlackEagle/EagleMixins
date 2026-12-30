@@ -1,6 +1,6 @@
 package eaglemixins.handlers;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.capability.NbtStackRadiation;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
@@ -8,7 +8,7 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 public class ItemRadCapAttacher {
-    private static final ResourceLocation KEY = new ResourceLocation(EagleMixins.MODID, "nbt_radiation");
+    private static final ResourceLocation KEY = new ResourceLocation(Tags.MODID, "nbt_radiation");
 
     @SubscribeEvent
     public static void onAttach(AttachCapabilitiesEvent<ItemStack> e) {

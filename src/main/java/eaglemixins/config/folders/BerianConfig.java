@@ -1,6 +1,6 @@
 package eaglemixins.config.folders;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import net.minecraft.init.MobEffects;
 import net.minecraft.potion.Potion;
 import net.minecraft.util.ResourceLocation;
@@ -75,7 +75,7 @@ public class BerianConfig {
                 if(name.trim().isEmpty()) continue;
                 Potion potion = ForgeRegistries.POTIONS.getValue(new ResourceLocation(name.trim()));
                 if(potion == null) {
-                    EagleMixins.LOGGER.log(Level.WARN, "Unable to find potion effect: " + name);
+                    Tags.LOGGER.log(Level.WARN, "Unable to find potion effect: " + name);
                     continue;
                 }
                 sussyberianEffectList.add(potion);
@@ -91,7 +91,7 @@ public class BerianConfig {
                 if(name.trim().isEmpty()) continue;
                 Potion potion = ForgeRegistries.POTIONS.getValue(new ResourceLocation(name.trim()));
                 if(potion == null) {
-                    EagleMixins.LOGGER.log(Level.WARN, "Unable to find potion effect: " + name);
+                    Tags.LOGGER.log(Level.WARN, "Unable to find potion effect: " + name);
                     continue;
                 }
                 mentalberianEffectList.add(potion);
@@ -105,7 +105,7 @@ public class BerianConfig {
             String name = this.berianConstantEffect.trim();
             Potion potion = ForgeRegistries.POTIONS.getValue(new ResourceLocation(name));
             if(potion == null) {
-                EagleMixins.LOGGER.log(Level.WARN, "Unable to find potion effect: " + name);
+                Tags.LOGGER.log(Level.WARN, "Unable to find potion effect: " + name);
                 berianConstantEffectPotion = MobEffects.NAUSEA;
             }
             else berianConstantEffectPotion = potion;

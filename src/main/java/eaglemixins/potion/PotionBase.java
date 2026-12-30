@@ -1,6 +1,6 @@
 package eaglemixins.potion;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.potion.Potion;
@@ -17,9 +17,9 @@ public abstract class PotionBase extends Potion {
     public PotionBase(String name, boolean isBadEffect, int liquidColor) {
         super(isBadEffect, liquidColor);
         this.liquidColor = liquidColor;
-        this.texture = new ResourceLocation(EagleMixins.MODID, "textures/effects/" + name + ".png");
-        setRegistryName(EagleMixins.MODID, name);
-        setPotionName(EagleMixins.MODID + ".effects." + name);
+        this.texture = new ResourceLocation(Tags.MODID, "textures/effects/" + name + ".png");
+        setRegistryName(Tags.MODID, name);
+        setPotionName(Tags.MODID + ".effects." + name);
     }
 
     @Override

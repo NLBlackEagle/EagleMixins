@@ -1,6 +1,6 @@
 package eaglemixins.config.folders;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.teleport.TeleportData;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.common.config.Config;
@@ -58,7 +58,7 @@ public class TeleporterConfig {
             for (String link : teleporterLinks) {
                 String[] split = link.split(",");
                 if (split.length < 7) {
-                    EagleMixins.LOGGER.warn("Invalid teleporter link config: {}, skipping.", link);
+                    Tags.LOGGER.warn("Invalid teleporter link config: {}, skipping.", link);
                     continue;
                 }
                 try {
@@ -75,7 +75,7 @@ public class TeleporterConfig {
                             new BlockPos(receiverX, receiverY, receiverZ)
                     ));
                 } catch (NumberFormatException e) {
-                    EagleMixins.LOGGER.warn("Failed to parse teleporter link config: {}, error: {}", link, e.getMessage());
+                    Tags.LOGGER.warn("Failed to parse teleporter link config: {}, error: {}", link, e.getMessage());
                 }
             }
         }

@@ -3,7 +3,7 @@ package eaglemixins.teleport;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.config.ForgeConfigHandler;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
@@ -87,7 +87,7 @@ public final class TeleportDataHandler extends WorldSavedData {
 
                 REGISTRY.put(id, data);
             } catch (Exception e) {
-                EagleMixins.LOGGER.error("Error reading teleport data {} from NBT, skipping", id, e);
+                Tags.LOGGER.error("Error reading teleport data {} from NBT, skipping", id, e);
             }
         }
     }
@@ -106,7 +106,7 @@ public final class TeleportDataHandler extends WorldSavedData {
 
                 list.appendTag(tag);
             } catch (Exception e) {
-                EagleMixins.LOGGER.error("Error writing teleport data {} to NBT, skipping", id, e);
+                Tags.LOGGER.error("Error writing teleport data {} to NBT, skipping", id, e);
             }
         });
 
@@ -163,11 +163,11 @@ public final class TeleportDataHandler extends WorldSavedData {
                     REGISTRY.put(linkId, data);
 
                 } catch (Exception e) {
-                    EagleMixins.LOGGER.error("Failed to parse legacy JSON teleport data: {}", e.getMessage());
+                    Tags.LOGGER.error("Failed to parse legacy JSON teleport data: {}", e.getMessage());
                 }
             }
 
-            EagleMixins.LOGGER.info("Migrated {} teleport links from legacy JSON", REGISTRY.size());
+            Tags.LOGGER.info("Migrated {} teleport links from legacy JSON", REGISTRY.size());
 
             // Mark as migrated
             root.addProperty("deprecated", true);
@@ -176,7 +176,7 @@ public final class TeleportDataHandler extends WorldSavedData {
             }
 
         } catch (Exception e) {
-            EagleMixins.LOGGER.error("Failed to load legacy teleport JSON: {}", e.getMessage());
+            Tags.LOGGER.error("Failed to load legacy teleport JSON: {}", e.getMessage());
         }
     }
 

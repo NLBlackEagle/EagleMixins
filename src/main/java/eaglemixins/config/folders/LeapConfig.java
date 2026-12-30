@@ -1,6 +1,6 @@
 package eaglemixins.config.folders;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.entity.ai.LeapSettings;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.config.Config;
@@ -132,7 +132,7 @@ public class LeapConfig {
             String target = parts[0].trim();
             if (target.startsWith(FLAG_PREFIX)) {
                 String flag = target.substring(FLAG_PREFIX.length()).trim();
-                if (flag.isEmpty()) EagleMixins.LOGGER.warn("Leaping Mobs: missing flag name in \"{}\"", line);
+                if (flag.isEmpty()) Tags.LOGGER.warn("Leaping Mobs: missing flag name in \"{}\"", line);
                 else newByFlag.put(flag, settings);
             } else {
                 newByEntity.put(new ResourceLocation(target), settings);

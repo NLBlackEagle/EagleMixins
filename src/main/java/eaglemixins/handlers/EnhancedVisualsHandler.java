@@ -1,7 +1,7 @@
 package eaglemixins.handlers;
 
 import com.creativemd.creativecore.common.config.api.CreativeConfig;
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import nc.capability.radiation.entity.IEntityRads;
 import nc.config.NCConfig;
 import nc.radiation.RadiationHelper;
@@ -21,7 +21,7 @@ public class EnhancedVisualsHandler {
 	public static RadiationHandler RADIATION;
 	
 	public static void init() {
-		VisualRegistry.registerHandler(new ResourceLocation(EagleMixins.MODID, "radiation"), RADIATION = new RadiationHandler());
+		VisualRegistry.registerHandler(new ResourceLocation(Tags.MODID, "radiation"), RADIATION = new RadiationHandler());
 	}
 	
 	public static class RadiationHandler extends VisualHandler {

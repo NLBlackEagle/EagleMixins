@@ -1,6 +1,6 @@
 package eaglemixins.handlers;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.compat.BaublesUtil;
 import eaglemixins.config.ForgeConfigHandler;
 import net.minecraft.entity.EntityLivingBase;
@@ -85,7 +85,7 @@ public class BaublePotionImmunityHandler {
 
             for (Map.Entry<ResourceLocation, ArrayList<String>> entry : ForgeConfigHandler.server.baublePotionImmunities.entrySet()) {
                 if (!ForgeRegistries.ITEMS.containsKey(entry.getKey())) {
-                    EagleMixins.LOGGER.warn("[Bauble Potion Immunities] Unknown item {}", entry.getKey());
+                    Tags.LOGGER.warn("[Bauble Potion Immunities] Unknown item {}", entry.getKey());
                     continue;
                 }
                 Item item = ForgeRegistries.ITEMS.getValue(entry.getKey());
@@ -94,7 +94,7 @@ public class BaublePotionImmunityHandler {
                 for (String potionId : entry.getValue()) {
                     ResourceLocation potionLoc = new ResourceLocation(potionId.trim());
                     if (!ForgeRegistries.POTIONS.containsKey(potionLoc)) {
-                        EagleMixins.LOGGER.warn("[Bauble Potion Immunities] Unknown potion {}", potionLoc);
+                        Tags.LOGGER.warn("[Bauble Potion Immunities] Unknown potion {}", potionLoc);
                         continue;
                     }
                     Potion potion = ForgeRegistries.POTIONS.getValue(potionLoc);

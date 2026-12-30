@@ -2,7 +2,7 @@ package eaglemixins.mixin.loadingscreens;
 
 import com.bloodnbonesgaming.loadingscreens.client.LoadingScreenHandler;
 import com.bloodnbonesgaming.loadingscreens.client.gui.GuiElementBase;
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.config.ForgeConfigHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
@@ -22,7 +22,7 @@ public class LoadingScreenHandlerMixin {
 
     @Shadow(remap = false)
     public void setup(final Minecraft minecraft) {
-        EagleMixins.LOGGER.info("EagleMixins LoadingScreens Mixin: Failed to apply shadow setup()");
+        Tags.LOGGER.info("EagleMixins LoadingScreens Mixin: Failed to apply shadow setup()");
     }
 
     @Unique long lastTime = 0;

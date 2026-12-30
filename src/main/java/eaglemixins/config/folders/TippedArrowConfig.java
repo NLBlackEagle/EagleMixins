@@ -1,6 +1,6 @@
 package eaglemixins.config.folders;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.compat.ModLoadedUtil;
 import eaglemixins.compat.SpartanWeaponryUtil;
 import net.minecraft.init.Items;
@@ -156,7 +156,7 @@ public class TippedArrowConfig {
         for(String potionString : config) {
             PotionType type = PotionType.getPotionTypeForName(potionString);
             if(type == null || type == PotionTypes.EMPTY){
-                EagleMixins.LOGGER.warn("Arrow PotionTypes invalid, PotionType: {}, ignoring.", potionString);
+                Tags.LOGGER.warn("Arrow PotionTypes invalid, PotionType: {}, ignoring.", potionString);
                 continue;
             }
             tippedArrowTypes.add(type);

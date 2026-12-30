@@ -2,7 +2,7 @@ package eaglemixins.config;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.client.particles.ParticleRule;
 import eaglemixins.client.particles.ParticlesClientRunner;
 import eaglemixins.client.particles.ParticlesRuleParser;
@@ -24,8 +24,8 @@ import javax.annotation.Nullable;
 import java.util.*;
 
 @BetterConfig(
-		modid = EagleMixins.MODID,
-		version = EagleMixins.CFG_VERSION,
+		modid = Tags.MODID,
+		version = Tags.CFG_VERSION,
 		addDefaultsToComments = false
 )
 public class ForgeConfigHandler {
@@ -407,8 +407,8 @@ public class ForgeConfigHandler {
 
 		@SubscribeEvent
 		public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
-			if(event.getModID().equals(EagleMixins.MODID)) {
-				BetterConfigManager.sync(EagleMixins.MODID);
+			if(event.getModID().equals(Tags.MODID)) {
+				BetterConfigManager.sync(Tags.MODID);
 				tippedarrows.reset();
 				berian.reset();
 				conductivity.reset();
@@ -434,7 +434,7 @@ public class ForgeConfigHandler {
         String[] lines = client.ambientparticlespawnlist;
         List<ParticleRule> rules = ParticlesRuleParser.parse(lines);
         ParticlesClientRunner.install(rules);
-        EagleMixins.LOGGER.info("[Particles] Installed {} rules", rules.size());
+        Tags.LOGGER.info("[Particles] Installed {} rules", rules.size());
     }
 
 }

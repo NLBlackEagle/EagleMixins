@@ -1,6 +1,6 @@
 package eaglemixins.handlers;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.config.ForgeConfigHandler;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
@@ -17,14 +17,14 @@ public class BiomeTagHandler {
             try {
                 Biome biome = ForgeRegistries.BIOMES.getValue(entry.getKey());
                 if (biome == null) {
-                    EagleMixins.LOGGER.warn("[EagleMixins] BiomeTag: biome '{}' not found, skipping", entry.getKey().toString());
+                    Tags.LOGGER.warn("[EagleMixins] BiomeTag: biome '{}' not found, skipping", entry.getKey().toString());
                     continue;
                 }
                 entry.getValue().forEach(tag ->
                         BiomeDictionary.addTypes(biome, BiomeDictionary.Type.getType(tag))
                 );
             } catch (Exception e) {
-                EagleMixins.LOGGER.error("[EagleMixins] BiomeTag Failed to parse '{}': {}", entry.getKey(), e.toString());
+                Tags.LOGGER.error("[EagleMixins] BiomeTag Failed to parse '{}': {}", entry.getKey(), e.toString());
             }
         }
     }

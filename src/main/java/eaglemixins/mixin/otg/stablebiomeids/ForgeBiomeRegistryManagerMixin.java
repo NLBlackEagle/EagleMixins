@@ -4,7 +4,7 @@ import com.google.common.collect.BiMap;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.pg85.otg.forge.biomes.ForgeBiomeRegistryManager;
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.util.OTGReservedBiomeIds;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
@@ -62,7 +62,7 @@ public abstract class ForgeBiomeRegistryManagerMixin {
 
         int newId = eaglemixins$nextUnreservedId(availability, 0);
         if (newId < 0) {
-            EagleMixins.LOGGER.warn("Saved biome id {} of {} is taken by {}, but there is no free id to move {} to. OTG will move {} instead", id, registryKey, occupantKey, occupantKey, registryKey);
+            Tags.LOGGER.warn("Saved biome id {} of {} is taken by {}, but there is no free id to move {} to. OTG will move {} instead", id, registryKey, occupantKey, occupantKey, registryKey);
             return;
         }
 
@@ -70,7 +70,7 @@ public abstract class ForgeBiomeRegistryManagerMixin {
         ids.put(newId, occupant);
         availability.set(newId);
         availability.set(id); // stays taken, OTG puts its biome here next
-        EagleMixins.LOGGER.warn("Saved biome id {} belongs to {} in this world (biomeids.txt) but was taken by {}. Moved {} to id {}", id, registryKey, occupantKey, occupantKey, newId);
+        Tags.LOGGER.warn("Saved biome id {} belongs to {} in this world (biomeids.txt) but was taken by {}. Moved {} to id {}", id, registryKey, occupantKey, occupantKey, newId);
     }
 
     @WrapOperation(
@@ -83,11 +83,11 @@ public abstract class ForgeBiomeRegistryManagerMixin {
         int id = eaglemixins$nextUnreservedId(availability, fromIndex);
 
         if (id < 0) {
-            EagleMixins.LOGGER.warn("No unreserved biome id left for {}, falling back to OTG's pick {} (it may overlap an id stored in biomeids.txt)", registryKey, vanillaPick);
+            Tags.LOGGER.warn("No unreserved biome id left for {}, falling back to OTG's pick {} (it may overlap an id stored in biomeids.txt)", registryKey, vanillaPick);
             return vanillaPick;
         }
         if (id != vanillaPick) {
-            EagleMixins.LOGGER.info("Assigned saved biome id {} to new biome {} (skipped ids reserved in biomeids.txt)", id, registryKey);
+            Tags.LOGGER.info("Assigned saved biome id {} to new biome {} (skipped ids reserved in biomeids.txt)", id, registryKey);
         }
         return id;
     }
@@ -114,7 +114,7 @@ public abstract class ForgeBiomeRegistryManagerMixin {
             }
             return (BiMap<Integer, Biome>) eaglemixins$idsField.get(registry);
         } catch (ReflectiveOperationException e) {
-            EagleMixins.LOGGER.error("Could not access the Forge biome registry ids", e);
+            Tags.LOGGER.error("Could not access the Forge biome registry ids", e);
             return null;
         }
     }

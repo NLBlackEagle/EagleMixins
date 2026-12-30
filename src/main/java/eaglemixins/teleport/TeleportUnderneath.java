@@ -1,6 +1,6 @@
 package eaglemixins.teleport;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import eaglemixins.config.ForgeConfigHandler;
 import eaglemixins.network.PacketHandler;
 import eaglemixins.network.PacketStartTeleportOverlay;
@@ -22,7 +22,7 @@ public final class TeleportUnderneath {
 
     public static void teleportToUnderneath(EntityPlayer player) {
         if (!DimensionManager.isDimensionRegistered(GLITCH_DIM)) {
-            EagleMixins.LOGGER.error("Glitch dimension not registered.");
+            Tags.LOGGER.error("Glitch dimension not registered.");
             return;
         }
 
@@ -33,7 +33,7 @@ public final class TeleportUnderneath {
         }
 
         if (glitchWorld == null) {
-            EagleMixins.LOGGER.error("Could not access glitch dimension after init.");
+            Tags.LOGGER.error("Could not access glitch dimension after init.");
             return;
         }
 
@@ -71,7 +71,7 @@ public final class TeleportUnderneath {
 
         int originDim = persistedData.getInteger(TeleportNBTKeys.RETURN_DIM);
         if (!DimensionManager.isDimensionRegistered(originDim)) {
-            EagleMixins.LOGGER.error("Glitch return failed: dimension {} not registered.", originDim);
+            Tags.LOGGER.error("Glitch return failed: dimension {} not registered.", originDim);
             return;
         }
 

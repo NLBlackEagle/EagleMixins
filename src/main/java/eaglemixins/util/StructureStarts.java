@@ -1,6 +1,6 @@
 package eaglemixins.util;
 
-import eaglemixins.EagleMixins;
+import eaglemixins.Tags;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import net.minecraft.world.gen.structure.MapGenStructure;
 import net.minecraft.world.gen.structure.StructureStart;
@@ -19,7 +19,7 @@ public final class StructureStarts {
         try {
             return ObfuscationReflectionHelper.findField(MapGenStructure.class, "field_75053_d");
         } catch (Exception e) {
-            EagleMixins.LOGGER.error("Could not access MapGenStructure#structureMap, OTG won't avoid strongholds", e);
+            Tags.LOGGER.error("Could not access MapGenStructure#structureMap, OTG won't avoid strongholds", e);
             return null;
         }
     }
