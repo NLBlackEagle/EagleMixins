@@ -34,7 +34,11 @@ public abstract class SpawnerBaseLogicMixin_FirstSpawn {
     /** Delay -1: don't reroll SpawnData before the first spawn, spawn right away instead */
     @WrapOperation(
             method = "updateSpawner",
-            at = @At(value = "INVOKE", target = "Lcom/github/alexthe666/iceandfire/entity/tile/SpawnerBaseLogic;resetTimer()V", ordinal = 0)
+            // resetTimer isn't obfuscated in Ice and Fire 2.0.x, from 2.1.0 on it is
+            at = {
+                    @At(value = "INVOKE", target = "Lcom/github/alexthe666/iceandfire/entity/tile/SpawnerBaseLogic;resetTimer()V", ordinal = 0, remap = false),
+                    @At(value = "INVOKE", target = "Lcom/github/alexthe666/iceandfire/entity/tile/SpawnerBaseLogic;func_98273_j()V", ordinal = 0, remap = false)
+            }
     )
     private void eaglemixins$keepFirstSpawnData(SpawnerBaseLogic logic, Operation<Void> original) {
         if (eaglemixins$firstSpawnDone) original.call(logic);
