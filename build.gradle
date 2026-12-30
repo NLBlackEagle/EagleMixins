@@ -48,7 +48,6 @@ minecraft {
 }
 
 repositories {
-    flatDir { dirs 'libs' }
     maven { url = 'https://www.cursemaven.com' }
     maven { url = 'https://maven.blamejared.com' }
     maven { url = "https://api.modrinth.com/maven" }
@@ -106,14 +105,11 @@ dependencies {
     compileOnly fg.deobf("curse.maven:forgotten-items-${forgottenitems_version}")
     compileOnly fg.deobf("curse.maven:neat-${neat_version}")
     compileOnly fg.deobf("curse.maven:betterstronghold-${betterstronghold_version}")
-    // Only Inspirations' own classes are used, no deobf needed
-    compileOnly files('libs/Inspirations-1.12.2-0.2.9.jar')
-    // Only BetterQuesting/Standard Expansion's own classes are used, no deobf needed
-    compileOnly files('libs/BetterQuesting-3.5.329.jar', 'libs/StandardExpansion-3.4.173.jar')
-    // Mixin target only, its own classes and Method.invoke are referenced unmapped
-    compileOnly files('libs/ItemPhysic_Full_1.4.37_mc1.12.2.jar')
-    // Local jar via the flatDir repo, deobfed so the mixin AP can resolve doRenderLayer
-    compileOnly fg.deobf("blank:rustic:1.1.7")
+    compileOnly fg.deobf("curse.maven:inspirations-${inspirations_version}")
+    compileOnly fg.deobf("curse.maven:betterquesting-${betterquesting_version}")
+    compileOnly fg.deobf("curse.maven:betterquestingstandard-${betterquestingstandard_version}")
+    compileOnly fg.deobf("curse.maven:itemphysic-${itemphysic_version}")
+    compileOnly fg.deobf("curse.maven:rustic-${rustic_version}")
 
     compileOnly fg.deobf("CraftTweaker2:CraftTweaker2-${crafttweaker_version}")
     compileOnly fg.deobf("CraftTweaker2:ZenScript:${zs_version}")
