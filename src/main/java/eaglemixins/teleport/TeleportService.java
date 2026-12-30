@@ -22,6 +22,7 @@ public final class TeleportService {
     private TeleportService() {}
 
     public static void enqueueToReTeleport(EntityPlayerMP player) {
+        if (player == null) return; // no player around, e.g. during chunk pregeneration
         RE_TELEPORT_QUEUE.add(player);
     }
 
