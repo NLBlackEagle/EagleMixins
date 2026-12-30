@@ -34,7 +34,7 @@ import org.apache.logging.log4j.Logger;
         version = EagleMixins.VERSION,
         name = EagleMixins.NAME,
         dependencies =
-                "required-after:fermiumbooter@[1.3.2,);" +
+                "required-after:fermiumbooter@[1.6.0,);" +
                 "required-after:betterconfig@[1.3.0,);" +
                 "before:forgottenitems;"
 )

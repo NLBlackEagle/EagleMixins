@@ -5,6 +5,7 @@ import com.dhanantry.scapeandrunparasites.item.tool.WeaponToolArmorBase;
 import com.dhanantry.scapeandrunparasites.item.tool.WeaponToolMeleeBase;
 import com.dhanantry.scapeandrunparasites.item.tool.WeaponToolRangeBase;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import eaglemixins.compat.SRPMixinsUtil;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.enchantment.Enchantment;
@@ -25,9 +26,6 @@ import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import srpmixins.capability.adaptation.CapabilityAdaptationHandler;
-import srpmixins.capability.adaptation.ICapabilityAdaptation;
-import srpmixins.config.ConfigHandler;
 import svenhjol.charm.world.entity.EntityChargedEmerald;
 
 import java.util.List;
@@ -106,11 +104,7 @@ public class SentientWeaponEvolutionHandler {
                     newStack.setTagCompound(savedTags);
 
                     //Keep adaptation in SRPMixins overhauled system
-                    if(isArmor && ConfigHandler.tweaks.adaptation.overhaulAdaptation) {
-                        ICapabilityAdaptation adaCap = stack.getCapability(CapabilityAdaptationHandler.CAP_ADAPTATION, null);
-                        ICapabilityAdaptation adaCapNew = newStack.getCapability(CapabilityAdaptationHandler.CAP_ADAPTATION, null);
-                        if (adaCap != null && adaCapNew != null) adaCapNew.copyAdaptationsFrom(adaCap);
-                    }
+                    if(isArmor) SRPMixinsUtil.copyAdaptations(stack, newStack);
 
                     boolean hasCurseOfPossession = EnchantmentHelper.getEnchantments(newStack).get(smeCoP) != null;
                     if (hasCurseOfPossession || isArmor) {
