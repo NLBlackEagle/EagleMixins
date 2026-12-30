@@ -102,7 +102,7 @@ public class MixinToggleConfig {
     @Config.Name("Ice and Fire Spawner Boss First Spawn (Ice and Fire)")
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(lateMixin = "mixins.eaglemixins.iceandfire.bossfirstspawn.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "iceandfire", desired = true, reason = "Requires mod to properly function")
+    @MixinConfig.CompatHandling(modid = "iceandfire", modName = "Ice And Fire", targetVersionRange = "[2.0.0,)", desired = true, reason = "Requires the RLCraft Edition of Ice and Fire")
     public boolean iceAndFireSpawnerFirstSpawn = true;
 
     @Config.Comment("Moves the Infernal Mobs health HUD below the boss bars and the Champions health HUD, instead of drawing over them. Client-side.")
